@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nueva pestaña</title>
+  <link rel="stylesheet" href="css/bento.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <link rel="icon" type="image/svg+xml" href="icons/icon48.svg">
+</head>
+<body data-mode="dark" data-accent="violet">
+  <div class="stage" id="stage">
+    <img id="bg-media-img" alt="" hidden>
+    <video id="bg-media-video" loop muted playsinline preload="metadata" hidden></video>
+    <div class="ambient-mesh" id="ambient-mesh"></div>
+    <div class="surface-tint" id="surface-tint"></div>
+  </div>
+
+  <!-- Único botón flotante: engranaje giratorio -->
+  <button type="button" class="gear-trigger glass ui-lock" id="btn-gear" aria-label="Ajustes" title="Ajustes">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.61l-1.92-3.32a.5.5 0 0 0-.59-.22l-2.39.96a7 7 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.5.5 0 0 0-.59.22L2.74 8.87a.5.5 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.5.5 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.5.5 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/>
+    </svg>
+  </button>
+
+  <main class="bento-shell">
+    <div class="bento-grid" id="bento-grid">
+      <div class="snap-ghost" id="snap-ghost" aria-hidden="true"></div>
+
+      <!-- Telemetría / Reloj (digital, analog, split, minimal) -->
+      <section class="tile telemetry-tile locked-readout" data-widget="telemetry" data-variant="digital" aria-hidden="true">
+        <div class="telemetry-top">
+          <span class="live-dot"></span>
+          <span id="live-greeting">HOLA · RAB</span>
+          <span id="live-ws-tag">DEV</span>
+        </div>
+
+        <div class="clock-digital">
+          <div class="clock-readout" id="live-clock">00:00</div>
+        </div>
+
+        <div class="clock-split" hidden>
+          <span id="clock-hh">00</span>
+          <span class="split-sep">:</span>
+          <span id="clock-mm">00</span>
+        </div>
+
+        <div class="clock-analog" hidden>
+          <svg viewBox="0 0 120 120" class="analog-svg">
+            <circle cx="60" cy="60" r="55" class="analog-ring"/>
+            <g class="analog-ticks">
+              <line x1="60" y1="9" x2="60" y2="18"/><line x1="60" y1="102" x2="60" y2="111"/>
+              <line x1="9" y1="60" x2="18" y2="60"/><line x1="102" y1="60" x2="111" y2="60"/>
+            </g>
+            <line id="hand-hour" x1="60" y1="60" x2="60" y2="33" class="hand-hour"/>
+            <line id="hand-min" x1="60" y1="60" x2="60" y2="21" class="hand-min"/>
+            <line id="hand-sec" x1="60" y1="68" x2="60" y2="15" class="hand-sec"/>
+            <circle cx="60" cy="60" r="4" class="analog-cap"/>
+          </svg>
+        </div>
+
+        <div class="telemetry-sub">
+          <span id="live-date">--</span>
+          <span id="live-weather">Xalapa --°C</span>
+        </div>
+      </section>
+
+      <!-- Buscador semi-centrado -->
+      <section class="tile search-tile glass" data-widget="search" data-variant="glass">
+        <div class="search-bar">
+          <span class="cmd-tag ui-lock" id="cmd-tag">SEARCH</span>
+          <div class="search-field-wrap">
+            <input type="text" id="omni-input" autocomplete="off" spellcheck="false" aria-label="Buscar o ejecutar comando">
+            <span class="type-ghost locked-readout" id="type-ghost" aria-hidden="true"></span>
+          </div>
+          <kbd class="kbd-hint ui-lock">Ctrl+K</kbd>
+        </div>
+        <div class="cmd-drawer" id="cmd-drawer"></div>
+      </section>
+
+      <!-- Workspaces -->
+      <section class="tile ws-tile glass" data-widget="workspaces" data-variant="pills">
+        <div class="tile-head ui-lock">
+          <span>WORKSPACES</span>
+          <span id="ws-count">0</span>
+        </div>
+        <div class="ws-pills" id="ws-pills"></div>
+      </section>
+
+      <!-- Pinned (dock rectangular limpio, sin pastilla gigante) -->
+      <section class="tile pinned-tile glass" data-widget="pinned" data-variant="cards">
+        <div class="tile-head ui-lock">
+          <span>PINNED</span>
+          <span id="pinned-count">0</span>
+        </div>
+        <div class="pinned-row" id="pinned-row"></div>
+      </section>
+
+      <!-- Links con indicador deslizante horizontal -->
+      <section class="tile links-tile glass" data-widget="links" data-variant="cards">
+        <div class="tile-head">
+          <div class="cat-bar ui-lock" id="cat-bar" role="tablist">
+            <span class="cat-slider" id="cat-slider" aria-hidden="true"></span>
+            <button type="button" class="cat-chip active" data-cat="all">All</button>
+            <button type="button" class="cat-chip" data-cat="dev">Dev</button>
+            <button type="button" class="cat-chip" data-cat="ai">AI</button>
+            <button type="button" class="cat-chip" data-cat="ops">Ops</button>
+            <button type="button" class="cat-chip" data-cat="media">Media</button>
+          </div>
+          <span class="ui-lock" id="vault-badge">SYNCED</span>
+        </div>
+        <div class="links-grid" id="links-grid"></div>
+      </section>
+
+      <!-- Notes -->
+      <section class="tile notes-tile glass" data-widget="notes" data-variant="glass">
+        <div class="tile-head ui-lock">
+          <span>NOTES</span>
+          <span class="hint">AUTO</span>
+        </div>
+        <textarea id="quick-notes" placeholder="Notas rápidas del workspace..."></textarea>
+      </section>
+
+      <!-- Tasks con IU Glass -->
+      <section class="tile todo-tile glass" data-widget="todo" data-variant="checklist">
+        <div class="tile-head ui-lock">
+          <span>TASKS</span>
+          <span id="todo-count">0/0</span>
+        </div>
+        <div class="todo-add">
+          <input type="text" id="todo-input" placeholder="Nueva tarea...">
+          <button type="button" class="glass-action-btn ui-lock" id="todo-add-btn" aria-label="Agregar tarea">+</button>
+        </div>
+        <ul class="todo-list" id="todo-list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <!-- Menú contextual -->
+  <div class="ctx-menu glass ui-lock" id="ctx-menu" role="menu">
+    <button type="button" data-act="pin">Fijar / Desfijar</button>
+    <button type="button" data-act="edit">Editar</button>
+    <button type="button" data-act="dup">Duplicar</button>
+    <div class="sep"></div>
+    <button type="button" data-act="del" class="danger">Eliminar</button>
+  </div>
+
+  <!-- Control Center -->
+  <aside class="settings-drawer glass" id="settings-drawer">
+    <div class="drawer-header ui-lock">
+      <h2>Control Center</h2>
+      <button type="button" class="close-x glass-icon-btn" id="close-drawer" aria-label="Cerrar">&times;</button>
+    </div>
+
+    <div class="drawer-tabs ui-lock" id="drawer-tabs">
+      <button type="button" class="dtab active" data-tab="presets">Presets</button>
+      <button type="button" class="dtab" data-tab="general">Estilo</button>
+      <button type="button" class="dtab" data-tab="workspaces">Spaces</button>
+      <button type="button" class="dtab" data-tab="share">Vault</button>
+    </div>
+
+    <!-- 5 Presets + Editor Visual -->
+    <div class="dpanel active" data-panel="presets">
+      <div class="editor-banner ui-lock">
+        <button type="button" class="btn accent full" id="btn-toggle-editor">Activar Editor Visual (Arrastrar + Resize)</button>
+        <div class="row-2">
+          <button type="button" class="btn ui-lock" id="btn-undo-layout">Deshacer</button>
+          <button type="button" class="btn ui-lock" id="btn-reset-layout">Reset Bento</button>
+        </div>
+      </div>
+
+      <p class="muted ui-lock">Presets listos para el grupo (con fallback automático si un host externo tarda):</p>
+      <div class="preset-grid" id="preset-grid"></div>
+    </div>
+
+    <!-- General / Estilo -->
+    <div class="dpanel" data-panel="general">
+      <label class="lbl ui-lock" for="cfg-operator">Saludo / Operador</label>
+      <input type="text" id="cfg-operator" class="inp" placeholder="RAB">
+
+      <label class="lbl ui-lock">Modo &amp; Acento</label>
+      <div class="row-2">
+        <select id="cfg-mode" class="inp">
+          <option value="dark">Oscuro (Votación 4-0)</option>
+          <option value="light">Frost Smoked</option>
+        </select>
+        <select id="cfg-accent" class="inp">
+          <option value="violet">Violet</option>
+          <option value="cyan">Cyan</option>
+          <option value="amber">Amber</option>
+          <option value="emerald">Emerald</option>
+          <option value="sakura">Sakura (Kawaii)</option>
+        </select>
+      </div>
+
+      <label class="lbl ui-lock" for="cfg-blur">Desenfoque (px): <span id="blur-val">15</span></label>
+      <input type="range" id="cfg-blur" class="glass-range" min="8" max="26" value="15">
+
+      <label class="lbl ui-lock" for="cfg-opacity">Opacidad cristal (%): <span id="opacity-val">62</span></label>
+      <input type="range" id="cfg-opacity" class="glass-range" min="30" max="82" value="62">
+
+      <label class="lbl ui-lock" for="cfg-bg-url">Fondo vivo (URL o archivo en loop)</label>
+      <div class="row-2">
+        <input type="text" id="cfg-bg-url" class="inp" placeholder="https://... (.jpg, .gif, .mp4, .webm)">
+        <label class="btn file-lbl ui-lock" for="cfg-bg-file">Subir</label>
+        <input type="file" id="cfg-bg-file" accept="image/*,video/mp4,video/webm" hidden>
+      </div>
+      <button type="button" class="btn danger-outline ui-lock" id="btn-clear-bg">Quitar fondo</button>
+
+      <label class="glass-check ui-lock">
+        <input type="checkbox" id="cfg-focus">
+        <span class="check-box"></span>
+        <span>Modo Focus</span>
+      </label>
+    </div>
+
+    <!-- Spaces & Links -->
+    <div class="dpanel" data-panel="workspaces">
+      <div class="row-2">
+        <input type="text" id="ws-create-name" class="inp" placeholder="Nuevo workspace...">
+        <button type="button" class="btn accent ui-lock" id="ws-create-btn">Crear</button>
+      </div>
+      <div class="stack" id="ws-manager-list"></div>
+      <button type="button" class="btn accent full ui-lock" id="btn-new-link">+ Agregar acceso directo</button>
+      <div class="stack" id="links-manager-list"></div>
+    </div>
+
+    <!-- Vault & Share -->
+    <div class="dpanel" data-panel="share">
+      <p class="muted ui-lock">Comparte <strong>Tema + Layout + Variantes (.json)</strong> o respalda tu <strong>Setup Completo</strong>.</p>
+      <div class="row-2">
+        <button type="button" class="btn ui-lock" id="btn-export-theme">Exportar Tema</button>
+        <button type="button" class="btn ui-lock" id="btn-export-full">Exportar Todo</button>
+      </div>
+      <label class="btn accent full file-lbl ui-lock" for="input-import-pack">Importar Tema o Setup (.json)</label>
+      <input type="file" id="input-import-pack" accept="application/json" hidden>
+      <button type="button" class="btn full ui-lock" id="btn-restore-latest">Restaurar último snapshot IDB</button>
+      <div class="stack" id="snap-list"></div>
+      <p class="msg ui-lock" id="drawer-msg"></p>
+    </div>
+  </aside>
+
+  <!-- Modal Link -->
+  <div class="modal-backdrop" id="link-modal">
+    <div class="modal-box glass">
+      <h3 class="ui-lock" id="modal-heading">Acceso directo</h3>
+      <input type="hidden" id="m-id">
+      <label class="lbl ui-lock" for="m-title">Título</label>
+      <input type="text" id="m-title" class="inp" placeholder="GitHub">
+      <label class="lbl ui-lock" for="m-url">URL</label>
+      <input type="text" id="m-url" class="inp" placeholder="https://github.com">
+      <div class="row-2">
+        <div>
+          <label class="lbl ui-lock" for="m-cat">Categoría</label>
+          <select id="m-cat" class="inp">
+            <option value="dev">Dev</option>
+            <option value="ai">AI</option>
+            <option value="ops">Ops</option>
+            <option value="media">Media</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl ui-lock" for="m-icon-type">Icono</label>
+          <select id="m-icon-type" class="inp">
+            <option value="auto">Auto (Caché)</option>
+            <option value="direct">Favicon.ico</option>
+            <option value="custom">URL propia</option>
+          </select>
+        </div>
+      </div>
+      <div id="m-custom-box" style="display:none;">
+        <label class="lbl ui-lock" for="m-icon-url">URL Icono</label>
+        <input type="text" id="m-icon-url" class="inp">
+      </div>
+      <label class="glass-check ui-lock">
+        <input type="checkbox" id="m-pinned">
+        <span class="check-box"></span>
+        <span>Fijar en Pinned</span>
+      </label>
+      <div class="modal-actions ui-lock">
+        <button type="button" class="btn danger" id="m-delete" style="display:none; margin-right:auto;">Eliminar</button>
+        <button type="button" class="btn" id="m-cancel">Cancelar</button>
+        <button type="button" class="btn accent" id="m-save">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/vault.js"></script>
+  <script src="js/media-bg.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

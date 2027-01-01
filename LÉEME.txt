@@ -1,0 +1,61 @@
+==================================================
+   RGS SHAREDGROUND v3.3 - GUIA RAPIDA
+==================================================
+
+Que onda! Aqui tienes tu nueva pestana personalizable (hecha por RGS Labs™). 
+No necesitas instalar programas raros ni saber programar para usarla!
+
+--------------------------------------------------
+1. COMO PONERLA EN TU NAVEGADOR (SOLO 1 VEZ)
+--------------------------------------------------
+1. Descarga el archivo .zip y descomprimelo (clic
+   derecho -> "Extraer todo...").
+2. Guarda esa carpeta en un lugar fijo de tu PC
+   donde NO la vayas a borrar ni mover (por ejemplo:
+   Documentos\RGS-Glass-Bento).
+   * Tip: adentro debes ver directo un archivo que
+     dice "manifest.json".
+3. Abre Chrome, Edge o Brave y escribe arriba en la
+   barra de direcciones:
+      chrome://extensions
+   (si usas Edge, tambien funciona edge://extensions).
+4. Arriba a la derecha, activa "Modo de desarrollador".
+5. Haz clic en "Cargar descomprimida" y selecciona
+   la carpeta que guardaste en el paso 2.
+6. Listo! Abre una pestana nueva y ya deberia salir.
+
+--------------------------------------------------
+2. COMO JUGAR CON ELLA A TU GUSTO
+--------------------------------------------------
+- Toca el engrane de ajustes para cambiar colores,
+  fondos, presets listos y el editor visual.
+- Si mueves algo raro en el editor y se ve chueco,
+  usa "Reset Bento" o cambia de preset sin miedo.
+- Si quieres guardar tus links y ajustes antes de
+  moverle mucho, exporta tu respaldo en JSON desde
+  la pestana de respaldo/vault.
+
+--------------------------------------------------
+3. COMO SE VA A ACTUALIZAR (CUANDO YO AVISE)
+--------------------------------------------------
+Como es una beta de estreno, le ire puliendo cositas
+(incluyendo detalles del editor). Cuando suba una
+version nueva te voy a avisar por el chat:
+
+1. Descarga el nuevo .zip.
+2. Extraelo y REEMPLAZA los archivos adentro de la
+   MISMA carpeta de siempre (no cambies la carpeta
+   de sitio para que el navegador no se pierda).
+3. Vuelve a entrar a chrome://extensions y presiona
+   el boton de recargar/actualizar en la tarjeta de
+   RGS Glass Bento.
+4. Abre una pestana nueva y listo.
+
+--------------------------------------------------
+4. SI ALGO FALLA
+--------------------------------------------------
+- No borres la carpeta vieja antes de poner la nueva.
+- Si un fondo de internet tarda o no carga, cambia
+  de preset o pon una imagen/video tuyo.
+- Mandame captura por el chat con lo que paso y lo
+  revisamos en el siguiente parche.

@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "RGS SharedGround v3.3",
+  "version": "3.3.0",
+  "description": "Dark-first glassmorphism Bento New Tab with visual free-drag snap editor, analog clock, 5 presets & vault snapshots.",
+  "chrome_url_overrides": { "newtab": "index.html" },
+  "permissions": ["storage", "search"],
+  "icons": { "48": "icons/icon48.svg" }
+}
